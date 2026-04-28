@@ -1,0 +1,94 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  background: var(--void);
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sweep {
+  position: absolute;
+  top: 60vh;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(192, 200, 216, 0.0) 0%,
+    rgba(192, 200, 216, 0.9) 50%,
+    rgba(192, 200, 216, 0.0) 100%
+  );
+  transform: translateX(-100%);
+  opacity: 0;
+  animation: sweep 600ms cubic-bezier(0.16, 1, 0.3, 1) 400ms forwards;
+}
+
+@keyframes sweep {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 300;
+  letter-spacing: 0.18em;
+  font-size: clamp(48px, 9vw, 120px);
+  color: var(--frost);
+  display: flex;
+  gap: 0.04em;
+  opacity: 0;
+  transition: transform 1000ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 600ms ease-out;
+  will-change: transform, opacity;
+}
+
+.wordmark.visible {
+  opacity: 1;
+}
+
+.wordmark.flip {
+  transform: scale(0.18) translateY(calc(-50vh + 40px));
+}
+
+.letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 500ms ease-out, transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.letter.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.exit {
+  position: absolute;
+  inset: 0;
+  background: var(--void);
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 800ms cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+.exit.out {
+  clip-path: inset(0 0 100% 0);
+}
+
+.gone {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease-out;
+}

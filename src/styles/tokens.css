@@ -1,0 +1,47 @@
+:root {
+  /* Brand colors */
+  --void: #020714;
+  --abyss: #050A1A;
+  --deep: #0A1128;
+  --surface: #0D1530;
+  --moonsilver: #C0C8D8;
+  --frost: #E8EDF5;
+  --muted: #9BA4B8;
+  --muted-dim: #8892A4;
+
+  /* Type scale (clamp for fluid mobile-first) */
+  --type-monumental: clamp(48px, 12vw, 200px);
+  --type-monumental-md: clamp(40px, 9vw, 140px);
+  --type-monumental-sm: clamp(32px, 7vw, 100px);
+  --type-editorial: clamp(28px, 5vw, 72px);
+  --type-editorial-sm: clamp(22px, 3.5vw, 40px);
+  --type-bridge: clamp(16px, 1.6vw, 24px);
+  --type-bridge-sm: clamp(14px, 1.3vw, 18px);
+  --type-functional: clamp(11px, 0.95vw, 14px);
+  --type-functional-lg: clamp(13px, 1.1vw, 16px);
+
+  /* Tracking */
+  --track-monumental: -0.02em;
+  --track-editorial: 0em;
+  --track-bridge: 0.02em;
+  --track-functional: 0.15em;
+
+  /* Type families */
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --font-body: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Glow tokens */
+  --glow-soft: 0 0 40px rgba(192, 200, 216, 0.12), 0 0 80px rgba(192, 200, 216, 0.05);
+  --glow-faint: 0 0 24px rgba(192, 200, 216, 0.06), 0 0 60px rgba(192, 200, 216, 0.03);
+  --glow-strong: 0 0 48px rgba(192, 200, 216, 0.20), 0 0 96px rgba(192, 200, 216, 0.08);
+
+  /* Easing */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-glide: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+
+  /* Layout */
+  --edge-pad-x: clamp(24px, 4vw, 64px);
+  --edge-pad-y: clamp(32px, 5vw, 80px);
+  --nav-h: 80px;
+}

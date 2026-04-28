@@ -1,0 +1,27 @@
+.cut {
+  position: fixed;
+  inset: 0;
+  background: var(--void);
+  z-index: 700;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.cut.flash {
+  animation: cut 460ms cubic-bezier(0.7, 0, 0.3, 1) forwards;
+}
+
+@keyframes cut {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+  }
+  40% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    opacity: 0;
+    clip-path: inset(100% 0 0 0);
+  }
+}
